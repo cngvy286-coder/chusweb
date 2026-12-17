@@ -151,10 +151,10 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 #stats { padding-top: var(--s7); padding-bottom: 0; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
 .stat { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s5); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: box-shadow var(--t), border-color var(--t); }
-.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, var(--ink)); }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--bar-color, var(--ink)); }
 .stat:hover { box-shadow: var(--shadow); }
 .stat-num { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); }
-.stat-num small { font-size: .55em; font-weight: 700; color: var(--accent, var(--ink)); margin-left: 2px; }
+.stat-num small { font-size: .55em; font-weight: 700; color: var(--bar-color, var(--accent)); margin-left: 2px; }
 .stat-label { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--s1); }
 
 /* Featured */
@@ -190,7 +190,7 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 .filter { height: 38px; padding: 0 var(--s4); border-radius: 999px; border: 1px solid var(--border); background: var(--white); color: var(--muted); font: 500 var(--fs-sm)/1 var(--font); cursor: pointer; transition: all var(--t); }
 .filter:hover { color: var(--text); border-color: #c5cede; }
 .filter.active { background: var(--text); border-color: var(--text); color: var(--white); }
-.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); align-items: start; }
 .cert { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); transition: border-color var(--t), box-shadow var(--t); }
 .cert:hover { border-color: #cdd6ea; box-shadow: var(--shadow-lg); }
 .cert-top { display: flex; justify-content: space-between; align-items: center; }
@@ -278,3 +278,64 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 }
 
 [hidden] { display: none !important; }
+
+/* ============================================================
+   Nút ngôn ngữ VI / EN
+   ============================================================ */
+.nav-right { display: flex; align-items: center; gap: var(--s5); }
+.lang { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-soft); }
+.lang button { border: 0; background: transparent; font: 600 .75rem/1 var(--font); letter-spacing: .04em; color: var(--muted); padding: 7px 10px; border-radius: 999px; cursor: pointer; transition: background-color var(--t), color var(--t); }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+/* ============================================================
+   Icon SVG + avatar ảnh
+   ============================================================ */
+.recent .ico svg { width: 18px; height: 18px; }
+.cert-icon svg { width: 20px; height: 20px; }
+.avatar.has-img { background: var(--bg-soft); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* ============================================================
+   Ảnh chứng chỉ trong thẻ
+   ============================================================ */
+.cert-thumb {
+  position: relative; display: block; width: calc(100% + 2 * var(--s5)); margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) 0;
+  aspect-ratio: 16 / 10; border: 0; padding: 0; cursor: zoom-in; overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-soft); border-bottom: 1px solid var(--border);
+}
+.cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.cert-thumb:hover img { transform: scale(1.04); }
+.thumb-hint {
+  position: absolute; right: var(--s3); bottom: var(--s3); display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(11, 11, 12, .82); color: var(--white); font: 600 .75rem/1 var(--font); padding: 7px 10px; border-radius: 999px;
+  opacity: 0; transform: translateY(4px); transition: opacity var(--t), transform var(--t);
+}
+.thumb-hint svg { width: 14px; height: 14px; }
+.cert-thumb:hover .thumb-hint, .cert-thumb:focus-visible .thumb-hint { opacity: 1; transform: none; }
+@media (hover: none) { .thumb-hint { opacity: 1; transform: none; } }
+
+/* ============================================================
+   Lightbox
+   ============================================================ */
+.lightbox {
+  border: 0; padding: 0; background: transparent; max-width: none; max-height: none;
+  width: 100vw; height: 100vh; height: 100dvh; display: none; place-items: center;
+}
+.lightbox[open] { display: grid; }
+.lightbox::backdrop { background: rgba(11, 11, 12, .82); }
+.lightbox figure { width: min(92vw, 960px); display: flex; flex-direction: column; gap: var(--s3); }
+.lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: var(--radius-sm); background: var(--white); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.lightbox figcaption { color: var(--white); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: var(--fs-sm); }
+.lightbox figcaption b { font-weight: 700; }
+.lightbox figcaption span { color: rgba(255, 255, 255, .7); }
+.lb-close {
+  position: fixed; top: var(--s4); right: var(--s4); width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: var(--white);
+  font-size: 1rem; cursor: pointer; transition: background-color var(--t), border-color var(--t);
+}
+.lb-close:hover { background: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 768px) {
+  .nav-right { gap: var(--s3); }
+}

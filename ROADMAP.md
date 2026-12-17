@@ -40,8 +40,17 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Đen = màu chính (nút, khối nổi bật), đỏ = điểm nhấn + màu hover, hồng nhạt & xám = phụ
 - ✅ Đổi tên biến màu theo vai trò (ink / accent / soft) để sau này đổi màu chỉ cần sửa 1 chỗ
 
+## Giai đoạn 8 — Ảnh, Open Graph, song ngữ ✅
+- ✅ Icon SVG một màu thay cho emoji (đồng bộ tông đen–đỏ)
+- ✅ Avatar: điền `avatar: "images/avatar.jpg"` trong data.js (để trống → hiện chữ cái đầu)
+- ✅ Ảnh chứng chỉ: điền `image` cho từng chứng chỉ → thẻ có ảnh, bấm để phóng to (lightbox, đóng bằng ✕ / Esc / bấm nền)
+- ✅ 2 ảnh mẫu trong `images/certs/` (có chữ "ẢNH MẪU") để thấy lightbox hoạt động
+- ✅ Open Graph: `og.png` 1200×630 — preview đẹp khi gửi link qua Facebook / Zalo / Messenger
+- ✅ Song ngữ VI / EN: nút chuyển trên thanh menu, nhớ lựa chọn cho lần sau
+- ✅ data.js hỗ trợ viết `{ vi: "...", en: "..." }` hoặc một chuỗi chung
+- ✅ Kiểm thử: đổi ngôn ngữ, mở/đóng lightbox, lọc chứng chỉ — desktop & mobile đều đúng
+
 ## Tiếp theo ⬜
-- ⬜ **Bạn gửi nội dung thật** → thay dữ liệu mẫu trong `js/data.js`
-- ⬜ Thêm ảnh: avatar, ảnh giấy chứng nhận / huy chương (kèm lightbox)
-- ⬜ Ảnh preview khi chia sẻ link (Open Graph)
-- ⬜ Song ngữ Việt / Anh
+- ⬜ **Bạn gửi nội dung thật** (thành tích, ảnh avatar, ảnh chứng chỉ) → mình điền vào `js/data.js`
+- ⬜ Tạo lại `og.png` sau khi đổi tên / câu giới thiệu
+- ⬜ Xoá 2 ảnh mẫu trong `images/certs/` khi đã có ảnh thật
