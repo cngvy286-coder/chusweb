@@ -66,7 +66,7 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Kiểm thử: vị trí cuộn giữ nguyên khi đổi theme / ngôn ngữ
 
 ## Giai đoạn 11 — Tối ưu chất lượng (Lighthouse) ✅
-- ✅ Nội dung hiện ngay, Motion tải sau → hết nhảy bố cục khi tải trang (CLS)
+- ✅ Hết nhảy bố cục khi tải trang (CLS 0.83 → ~0): đổ nội dung xong mới hiện, Motion tải sau
 - ✅ Font không còn chặn hiển thị trang
 - ✅ Chữ đỏ trên nền hồng đậm hơn cho dễ đọc (đạt chuẩn tương phản)
 - ✅ Sửa thứ tự tiêu đề (h1 → h2 → h3) cho trình đọc màn hình

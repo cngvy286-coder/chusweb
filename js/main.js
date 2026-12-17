@@ -249,6 +249,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
    ============================================================ */
 if (!reduced) document.documentElement.classList.add("js");
 render();
+document.documentElement.classList.remove("rendering");
 
 motion = await import("https://cdn.jsdelivr.net/npm/motion@12/+esm").catch(() => null);
 if (!motion) { document.documentElement.classList.remove("js"); document.getElementById("curtain")?.remove(); document.documentElement.classList.remove("has-curtain"); }
