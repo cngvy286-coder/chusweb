@@ -21,7 +21,8 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Font Be Vietnam Pro, cỡ chữ vừa phải (H1 tối đa ~52px, H2 ~34px)
 - ✅ Khung nội dung 1160px, thang khoảng cách 8px, bo góc + đổ bóng thống nhất
 - ✅ Hero 2 cột: lời chào + CTA | thẻ hồ sơ "Thành tích gần đây" + hình khối 3 màu
-- ✅ Các khối: Con số · Thành tích nổi bật · Hành trình · Chứng chỉ (có lọc) · Kỹ năng · Liên hệ
+- ✅ Các khối: Con số · Thành tích nổi bật · Hành trình · Chứng chỉ (có lọc) · Kỹ năng
+- ✅ Bỏ khối Liên hệ + nút Liên hệ (web chỉ để trưng bày, không cần liên hệ)
 - ✅ Favicon
 
 ## Giai đoạn 5 — Motion ✅

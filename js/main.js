@@ -94,8 +94,6 @@ $("#skillList").innerHTML = P.skills.map((s, i) => `
     <div class="skill-bar" style="--bar:${CSSVAR[PALETTE[i % 3]]}"><i data-level="${Number(s.level)}"></i></div>
   </div>`).join("");
 
-$("#mailBtn").href = `mailto:${P.email}`;
-$("#socials").innerHTML = P.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
 $("#footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(P.name)}. All rights reserved.</span><span>${esc(P.location)}</span>`;
 
 /* ============================================================

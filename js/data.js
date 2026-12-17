@@ -7,12 +7,6 @@ window.PROFILE = {
   role: "Developer · Học sinh / Sinh viên · Người thích thử thách",
   tagline: "Mình biến những đêm thức trắng thành huy chương, chứng chỉ và những dự án có thật.",
   location: "Việt Nam",
-  email: "you@example.com",
-  socials: [
-    { label: "GitHub", url: "https://github.com/" },
-    { label: "Facebook", url: "https://facebook.com/" },
-    { label: "LinkedIn", url: "https://linkedin.com/" },
-  ],
 
   keywords: ["Giải Nhất", "Hackathon", "IELTS 7.5", "Học bổng", "Open Source", "Top 1%", "Olympic Tin học", "AWS Certified"],
 
