@@ -50,6 +50,13 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ data.js hỗ trợ viết `{ vi: "...", en: "..." }` hoặc một chuỗi chung
 - ✅ Kiểm thử: đổi ngôn ngữ, mở/đóng lightbox, lọc chứng chỉ — desktop & mobile đều đúng
 
+## Giai đoạn 9 — Dark mode ✅
+- ✅ Nút sáng / tối (mặt trời / mặt trăng) trên thanh menu, có chuyển màu mượt
+- ✅ Lần đầu vào: tự theo chế độ sáng/tối của máy; đã bấm chọn thì nhớ cho lần sau
+- ✅ Không bị chớp trắng khi tải trang ở chế độ tối
+- ✅ Tách biến màu theo vai trò (`--bg`, `--surface`, `--on-ink`...) → dark mode chỉ đổi giá trị biến
+- ✅ Kiểm thử desktop + mobile: tự nhận chế độ máy, bấm đổi, tải lại vẫn nhớ
+
 ## Tiếp theo ⬜
 - ⬜ **Bạn gửi nội dung thật** (thành tích, ảnh avatar, ảnh chứng chỉ) → mình điền vào `js/data.js`
 - ⬜ Tạo lại `og.png` sau khi đổi tên / câu giới thiệu

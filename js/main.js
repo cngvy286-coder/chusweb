@@ -24,7 +24,7 @@ const UI = {
     "ct.all": "Tất cả", "ct.view": "Xem ảnh", "ct.filter": "Lọc chứng chỉ",
     "sk.label": "Kỹ năng", "sk.title": "Những gì mình làm tốt",
     "lb.close": "Đóng", "footer": "Mọi thành tích đều bắt đầu từ một lần thử.",
-    "doc.title": "Thành tích",
+    "doc.title": "Thành tích", "theme.dark": "Bật chế độ tối", "theme.light": "Bật chế độ sáng",
   },
   en: {
     "nav.stats": "Numbers", "nav.timeline": "Journey", "nav.certs": "Certificates", "nav.skills": "Skills",
@@ -36,7 +36,7 @@ const UI = {
     "ct.all": "All", "ct.view": "View image", "ct.filter": "Filter certificates",
     "sk.label": "Skills", "sk.title": "What I do well",
     "lb.close": "Close", "footer": "Every achievement starts with a single try.",
-    "doc.title": "Achievements",
+    "doc.title": "Achievements", "theme.dark": "Switch to dark mode", "theme.light": "Switch to light mode",
   },
 };
 let lang = UI[localStorage.getItem("lang")] ? localStorage.getItem("lang") : "vi";
@@ -86,6 +86,7 @@ function render() {
   $("#menuBtn").setAttribute("aria-label", t($("#menu").classList.contains("open") ? "nav.close" : "nav.open"));
   $("#filters").setAttribute("aria-label", t("ct.filter"));
   $("#lbClose").setAttribute("aria-label", t("lb.close"));
+  syncThemeButton();
 
   $("#logo").innerHTML = `<span class="logo-mark">★</span>${esc(P.name)}`;
   $("#role").textContent = tr(P.role);
@@ -181,6 +182,38 @@ function bindHover() {
     el.addEventListener("pointerleave", () => animate(el, { y: 0 }, SOFT));
   });
 }
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+const root = document.documentElement;
+const themeMeta = $("meta[name=theme-color]");
+function syncThemeButton() {
+  const dark = root.dataset.theme === "dark";
+  const btn = $("#themeBtn");
+  btn.setAttribute("aria-label", t(dark ? "theme.light" : "theme.dark"));
+  btn.title = btn.getAttribute("aria-label");
+  btn.setAttribute("aria-pressed", dark);
+  themeMeta.content = dark ? "#0a0a0b" : "#ffffff";
+}
+function setTheme(theme, save) {
+  if (!reduced) {
+    root.classList.add("theme-anim");
+    clearTimeout(setTheme.timer);
+    setTheme.timer = setTimeout(() => root.classList.remove("theme-anim"), 400);
+  }
+  root.dataset.theme = theme;
+  if (save) localStorage.setItem("theme", theme);
+  syncThemeButton();
+}
+$("#themeBtn").addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  if (!reduced) animate("#themeBtn svg", { rotate: [-90, 0], scale: [0.6, 1] }, { duration: 0.4, ease: EASE });
+});
+// Chưa tự chọn thì đi theo cài đặt của máy
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  if (!localStorage.getItem("theme")) setTheme(e.matches ? "dark" : "light", false);
+});
 
 /* ============================================================
    KHỞI CHẠY
