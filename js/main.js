@@ -13,38 +13,23 @@ const EASE = [0.2, 0.8, 0.2, 1];
 const SOFT = { type: "spring", stiffness: 300, damping: 28 };
 
 /* ============================================================
-   SONG NGỮ
+   CHỮ TRÊN GIAO DIỆN
    ============================================================ */
 const UI = {
-  vi: {
-    "nav.stats": "Con số", "nav.timeline": "Hành trình", "nav.certs": "Chứng chỉ", "nav.skills": "Kỹ năng",
-    "nav.open": "Mở menu", "nav.close": "Đóng menu",
-    "hero.hi": "Xin chào, mình là", "hero.cta1": "Xem thành tích", "hero.cta2": "Xem chứng chỉ", "hero.recent": "Thành tích gần đây",
-    "ft.year": "Năm",
-    "tl.label": "Hành trình", "tl.title": "Các cột mốc đáng nhớ", "tl.desc": "Những giải thưởng, học bổng và dự án theo từng năm.",
-    "ct.label": "Chứng chỉ", "ct.title": "Chứng chỉ & chứng nhận", "ct.desc": "Lọc theo lĩnh vực, bấm vào ảnh để xem chi tiết.",
-    "ct.all": "Tất cả", "ct.view": "Xem ảnh", "ct.filter": "Lọc chứng chỉ",
-    "sk.label": "Kỹ năng", "sk.title": "Những gì mình làm tốt",
-    "lb.close": "Đóng", "footer": "Mọi thành tích đều bắt đầu từ một lần thử.",
-    "doc.title": "Thành tích", "theme.dark": "Bật chế độ tối", "theme.light": "Bật chế độ sáng",
-  },
-  en: {
-    "nav.stats": "Numbers", "nav.timeline": "Journey", "nav.certs": "Certificates", "nav.skills": "Skills",
-    "nav.open": "Open menu", "nav.close": "Close menu",
-    "hero.hi": "Hi, I'm", "hero.cta1": "See achievements", "hero.cta2": "View certificates", "hero.recent": "Recent achievements",
-    "ft.year": "Year",
-    "tl.label": "Journey", "tl.title": "Milestones that matter", "tl.desc": "Awards, scholarships and projects, year by year.",
-    "ct.label": "Certificates", "ct.title": "Certificates & credentials", "ct.desc": "Filter by field, click an image to view it.",
-    "ct.all": "All", "ct.view": "View image", "ct.filter": "Filter certificates",
-    "sk.label": "Skills", "sk.title": "What I do well",
-    "lb.close": "Close", "footer": "Every achievement starts with a single try.",
-    "doc.title": "Achievements", "theme.dark": "Switch to dark mode", "theme.light": "Switch to light mode",
-  },
+  "nav.stats": "Con số", "nav.timeline": "Hành trình", "nav.certs": "Chứng chỉ", "nav.skills": "Kỹ năng",
+  "nav.open": "Mở menu", "nav.close": "Đóng menu",
+  "hero.hi": "Xin chào, mình là", "hero.cta1": "Xem thành tích", "hero.cta2": "Xem chứng chỉ", "hero.recent": "Thành tích gần đây",
+  "ft.year": "Năm",
+  "tl.label": "Hành trình", "tl.title": "Các cột mốc đáng nhớ", "tl.desc": "Những giải thưởng, học bổng và dự án theo từng năm.",
+  "ct.label": "Chứng chỉ", "ct.title": "Chứng chỉ & chứng nhận", "ct.desc": "Lọc theo lĩnh vực, bấm vào ảnh để xem chi tiết.",
+  "ct.all": "Tất cả", "ct.view": "Xem ảnh", "ct.filter": "Lọc chứng chỉ",
+  "sk.label": "Kỹ năng", "sk.title": "Những gì mình làm tốt",
+  "lb.close": "Đóng", "footer": "Mọi thành tích đều bắt đầu từ một lần thử.",
+  "doc.title": "Thành tích", "theme.dark": "Bật chế độ tối", "theme.light": "Bật chế độ sáng",
 };
-let lang = UI[localStorage.getItem("lang")] ? localStorage.getItem("lang") : "vi";
-const t = (k) => UI[lang][k] ?? UI.vi[k] ?? k;
-const tr = (v) => (v && typeof v === "object" ? v[lang] ?? v.vi : v); // chữ trong data.js
-const key = (v) => (v && typeof v === "object" ? v.vi : v);            // khoá cố định, không đổi theo ngôn ngữ
+const t = (k) => UI[k] ?? k;
+const tr = (v) => (v && typeof v === "object" ? v.vi : v); // chữ trong data.js (vẫn đọc được dạng { vi: ... } cũ)
+const key = tr;
 
 /* ============================================================
    ICON — SVG nét, một màu (currentColor)
@@ -81,10 +66,8 @@ const ALL = "__all";
 let activeCat = ALL;
 
 function render() {
-  document.documentElement.lang = lang;
   document.title = `${P.name} — ${t("doc.title")}`;
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
-  $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#menuBtn").setAttribute("aria-label", t($("#menu").classList.contains("open") ? "nav.close" : "nav.open"));
   $("#filters").setAttribute("aria-label", t("ct.filter"));
   $("#lbClose").setAttribute("aria-label", t("lb.close"));
@@ -258,21 +241,6 @@ function noMotion() {
 }
 setTimeout(noMotion, 3000);
 
-$$(".lang button").forEach((b) => b.addEventListener("click", () => {
-  if (b.dataset.lang === lang) return;
-  const apply = () => {
-    lang = b.dataset.lang;
-    localStorage.setItem("lang", lang);
-    document.documentElement.classList.remove("js"); // hiện hết, không chạy lại hiệu ứng vào
-    render();
-    showFinalState();
-  };
-  // Chữ cũ mờ dần sang chữ mới; trình duyệt cũ: fade nhẹ phần nội dung
-  if (!withTransition("lang", apply)) {
-    apply();
-    if (!reduced) animate("main", { opacity: [0.5, 1] }, { duration: 0.3 });
-  }
-}));
 
 /* ============================================================
    NAV

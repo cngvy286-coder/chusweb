@@ -72,6 +72,10 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Sửa thứ tự tiêu đề (h1 → h2 → h3) cho trình đọc màn hình
 - ✅ Motion bị chặn / mạng lỗi: trang vẫn hiện đầy đủ, chỉ tắt hiệu ứng
 
+## Giai đoạn 12 — Chỉ tiếng Việt ✅
+- ✅ Bỏ nút VI/EN và bản tiếng Anh (thay cho song ngữ ở giai đoạn 8)
+- ✅ `js/data.js` gọn lại: mỗi chữ chỉ là một chuỗi tiếng Việt
+
 ## Tiếp theo ⬜
 - ⬜ **Bạn gửi nội dung thật** (thành tích, ảnh avatar, ảnh chứng chỉ) → mình điền vào `js/data.js`
 - ⬜ Tạo lại `og.png` sau khi đổi tên / câu giới thiệu

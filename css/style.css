@@ -332,10 +332,6 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
    Nút ngôn ngữ VI / EN
    ============================================================ */
 .nav-right { display: flex; align-items: center; gap: var(--s5); }
-.lang { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-soft); }
-.lang button { border: 0; background: transparent; font: 600 .75rem/1 var(--font); letter-spacing: .04em; color: var(--muted); padding: 7px 10px; border-radius: 999px; cursor: pointer; transition: background-color var(--t), color var(--t); }
-.lang button:hover { color: var(--text); }
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 
 /* ============================================================
    Icon SVG + avatar ảnh
@@ -424,8 +420,4 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 .vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .vt-theme::view-transition-new(root) { z-index: 2; }
 /* Đổi ngôn ngữ: crossfade ngắn */
-.vt-lang::view-transition-old(root) { animation: vt-fade-out .22s ease both; }
-.vt-lang::view-transition-new(root) { animation: vt-fade-in .32s ease both; }
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-fade-in { from { opacity: 0; } }
 
