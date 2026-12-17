@@ -27,11 +27,11 @@ Trạng thái: ✅ xong · 🔄 đang làm · ⬜ chưa làm
 - ✅ Sửa huy chương đè chữ, tiêu đề section xuống dòng sai
 
 ## Giai đoạn 5 — Đưa lên GitHub ✅
-- ✅ Khởi tạo git, commit đầu tiên, tạo repo (private) và push
+- ✅ Khởi tạo git, commit đầu tiên, tạo repo và push (đã chuyển sang public)
 
 ## Tiếp theo (gợi ý) ⬜
 - ⬜ Thay dữ liệu mẫu trong `js/data.js` bằng thành tích thật
 - ⬜ Thêm ảnh: avatar, ảnh giấy chứng nhận / huy chương (kèm lightbox)
 - ⬜ Favicon + ảnh preview khi chia sẻ link (Open Graph)
-- ⬜ Bật GitHub Pages để có link công khai
+- ✅ Bật GitHub Pages: https://cngvy286-coder.github.io/chusweb/
 - ⬜ Song ngữ Việt / Anh
