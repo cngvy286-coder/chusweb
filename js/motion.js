@@ -52,7 +52,7 @@ else {
 
     scroll(animate("#progress", { scaleX: [0, 1] }, { ease: "linear" }));
     // Timeline tự vẽ (dùng callback vì #tFill được tạo lại khi đổi ngôn ngữ)
-    scroll((p) => { const f = $("#tFill"); if (f && animating()) f.style.transform = `scaleY(${p})`; },
+    if (P.timeline.length) scroll((p) => { const f = $("#tFill"); if (f && animating()) f.style.transform = `scaleY(${p})`; },
       { target: $("#timelineItems"), offset: ["start 75%", "end 60%"] });
 
     const onView = (sel, fn, amount) => inView(sel, (el) => { if (animating()) fn(el); }, { amount });

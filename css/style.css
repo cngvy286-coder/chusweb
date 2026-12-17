@@ -421,3 +421,9 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 .vt-theme::view-transition-new(root) { z-index: 2; }
 /* Đổi ngôn ngữ: crossfade ngắn */
 
+
+/* Trang ngắn (ít mục) → footer vẫn nằm sát đáy màn hình */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+/* Chỉ có phần giới thiệu → hero chiếm hết chiều cao còn lại */
+.only-hero .hero { flex: 1; display: flex; align-items: center; border-bottom: 0; }

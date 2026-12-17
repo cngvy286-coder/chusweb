@@ -18,7 +18,7 @@ const SOFT = { type: "spring", stiffness: 300, damping: 28 };
 const UI = {
   "nav.stats": "Con số", "nav.timeline": "Hành trình", "nav.certs": "Chứng chỉ", "nav.skills": "Kỹ năng",
   "nav.open": "Mở menu", "nav.close": "Đóng menu",
-  "hero.hi": "Xin chào, mình là", "hero.cta1": "Xem thành tích", "hero.cta2": "Xem chứng chỉ", "hero.recent": "Thành tích gần đây",
+  "hero.hi": "Xin chào, mình là", "hero.cta1": "Xem thành tích", "hero.cta2": "Xem chứng chỉ", "hero.recent": "Thành tích gần đây", "hero.about": "Giới thiệu",
   "ft.year": "Năm",
   "tl.label": "Hành trình", "tl.title": "Các cột mốc đáng nhớ", "tl.desc": "Những giải thưởng, học bổng và dự án theo từng năm.",
   "ct.label": "Chứng chỉ", "ct.title": "Chứng chỉ & chứng nhận", "ct.desc": "Lọc theo lĩnh vực, bấm vào ảnh để xem chi tiết.",
@@ -60,10 +60,17 @@ const colorOf = (k) => {
 };
 
 /* ============================================================
-   RENDER — chạy lại mỗi khi đổi ngôn ngữ
+   RENDER — đổ nội dung từ data.js
    ============================================================ */
 const ALL = "__all";
 let activeCat = ALL;
+
+/* Mục chưa có dữ liệu thì ẩn cả mục lẫn mọi link trỏ tới nó */
+function toggleSection(el, has) {
+  const sec = el.closest(".section");
+  sec.hidden = !has;
+  if (sec.id) $$(`a[href="#${sec.id}"]`).forEach((a) => (a.hidden = !has));
+}
 
 function render() {
   document.title = `${P.name} — ${t("doc.title")}`;
@@ -77,15 +84,21 @@ function render() {
   $("#role").textContent = tr(P.role);
   $("#heroName").textContent = P.name;
   $("#tagline").textContent = tr(P.tagline);
+  $("#keywords").hidden = !P.keywords?.length;
   $("#keywords").innerHTML = (P.keywords || []).map((k) => `<li>${esc(tr(k))}</li>`).join("");
 
   const initials = P.name.trim().split(/\s+/).map((w) => w[0]).slice(-2).join("").toUpperCase();
   $("#avatar").innerHTML = P.avatar ? `<img src="${esc(P.avatar)}" alt="${esc(P.name)}" />` : esc(initials);
   $("#avatar").classList.toggle("has-img", !!P.avatar);
   $("#cardName").textContent = P.name;
-  $("#cardLoc").textContent = tr(P.location);
+  $("#cardLoc").textContent = tr(P.location) || "";
 
-  $("#recent").innerHTML = P.timeline.slice(0, 3).map((it) => `
+  // Có thành tích thì thẻ hiện 3 cái mới nhất, chưa có thì hiện phần giới thiệu
+  const hasTimeline = P.timeline.length > 0;
+  $(".card-label").textContent = t(hasTimeline ? "hero.recent" : "hero.about");
+  $("#recent").innerHTML = !hasTimeline ? (P.about || []).map((a) => `
+    <li><span class="ico c-${colorOf(a.icon)}">${iconOf(a.icon)}</span>
+    <div><small>${esc(a.label)}</small><b>${esc(a.value)}</b></div></li>`).join("") : P.timeline.slice(0, 3).map((it) => `
     <li><span class="ico c-${colorOf(it.tag)}">${iconOf(it.tag)}</span>
     <div><b>${esc(tr(it.title))}</b><small>${esc(it.year)} · ${esc(tr(it.org))}</small></div></li>`).join("");
 
@@ -96,7 +109,7 @@ function render() {
     </div>`).join("");
 
   const F = P.featured;
-  $("#featured").innerHTML = `
+  if (F) $("#featured").innerHTML = `
     <div>
       <span class="badge">★ ${esc(tr(F.badge))}</span>
       <h2 class="featured-title">${esc(tr(F.title))}</h2>
@@ -148,7 +161,16 @@ function render() {
       <div class="skill-bar" style="--bar:${CSSVAR[PALETTE[i % 3]]}"><i data-level="${Number(s.level)}"></i></div>
     </div>`).join("");
 
-  $("#footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(P.name)}. ${esc(t("footer"))}</span><span>${esc(tr(P.location))}</span>`;
+  $("#footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(P.name)}. ${esc(t("footer"))}</span><span>${esc(tr(P.location) || "")}</span>`;
+
+  toggleSection($("#statsGrid"), P.stats.length);
+  toggleSection($("#featured"), !!F);
+  toggleSection($("#timelineItems"), hasTimeline);
+  toggleSection($("#certGrid"), P.certificates.length);
+  toggleSection($("#skillList"), P.skills.length);
+  $(".hero-actions").hidden = !$(".hero-actions a:not([hidden])");
+  document.body.classList.toggle("only-hero", !$("main .section:not([hidden])"));
+  $("#menuBtn").hidden = !$("#menu a:not([hidden])");
 
   bindHover();
 }
