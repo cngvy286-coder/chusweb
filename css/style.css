@@ -429,6 +429,3 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
 
-/* Ẩn nội dung tới khi JS đổ dữ liệu xong → không nhảy bố cục. Failsafe: tự hiện sau 2s nếu JS lỗi */
-.rendering main { visibility: hidden; animation: show-main 0s 2s forwards; }
-@keyframes show-main { to { visibility: visible; } }

@@ -1,8 +1,7 @@
-// Motion tải SAU khi nội dung đã hiện (không chặn trang, không làm bố cục nhảy).
-// Trước khi tải xong, animate() chỉ bỏ qua.
+// Script thường (không phải module) → chạy ngay khi tải, nội dung có sẵn trước khi trang hiện.
+// Hiệu ứng Motion nằm ở js/motion.js (module, tải sau). Trước khi Motion tải xong, animate() chỉ bỏ qua.
 let motion = null;
 const animate = (...a) => motion?.animate(...a);
-
 const P = window.PROFILE;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -249,11 +248,15 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
    ============================================================ */
 if (!reduced) document.documentElement.classList.add("js");
 render();
-document.documentElement.classList.remove("rendering");
 
-motion = await import("https://cdn.jsdelivr.net/npm/motion@12/+esm").catch(() => null);
-if (!motion) { document.documentElement.classList.remove("js"); document.getElementById("curtain")?.remove(); document.documentElement.classList.remove("has-curtain"); }
-const { scroll, inView, stagger } = motion || {};
+/* Dự phòng: Motion (CDN) không tải được → hiện hết, bỏ màn che */
+function noMotion() {
+  if (motion) return;
+  root.classList.remove("js", "has-curtain");
+  document.getElementById("curtain")?.remove();
+  showFinalState();
+}
+setTimeout(noMotion, 3000);
 
 $$(".lang button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.lang === lang) return;
@@ -299,84 +302,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 links.forEach((l) => { const s = $(l.getAttribute("href")); if (s) spy.observe(s); });
 
-/* ============================================================
-   MOTION
-   ============================================================ */
-const animating = () => document.documentElement.classList.contains("js");
-
-/* Màn che khi mở trang (1 lần mỗi phiên) */
-const curtain = $("#curtain");
-let introDelay = 0;
-if (curtain && root.classList.contains("has-curtain")) {
-  sessionStorage.setItem("introSeen", "1");
-  introDelay = 0.75;
-  animate("#curtain .curtain-mark", { scale: [0.6, 1], opacity: [0, 1] }, { duration: 0.4, ease: EASE });
-  animate(curtain, { y: ["0%", "-100%"] }, { duration: 0.7, delay: 0.4, ease: [0.76, 0, 0.24, 1] })
-    .then(() => { curtain.remove(); root.classList.remove("has-curtain"); });
-} else if (curtain) {
-  curtain.remove();
-}
-
-/* Cuộn mượt khi bấm link trong trang (#...) */
-let scrollAnim = null;
-const stopScroll = () => { scrollAnim?.stop(); scrollAnim = null; };
-["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, stopScroll, { passive: true }));
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[href^=\"#\"]");
-  if (!a || reduced || !motion) return;
-  const id = a.getAttribute("href");
-  const target = id === "#top" ? document.body : $(id);
-  if (!target) return;
-  e.preventDefault();
-  const navH = nav.offsetHeight;
-  const to = id === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - navH - 12);
-  const dist = Math.abs(to - scrollY);
-  stopScroll();
-  scrollAnim = animate(scrollY, to, {
-    duration: Math.min(1.1, 0.45 + dist / 4000),
-    ease: [0.65, 0, 0.35, 1],
-    onUpdate: (v) => scrollTo(0, v),
-  });
-  history.replaceState(null, "", id);
-});
-
-if (reduced || !motion) {
-  showFinalState();
-} else {
-  animate(".hero-in", { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.08, { startDelay: 0.05 + introDelay }), duration: 0.7, ease: EASE });
-  animate(".shape", { scale: [0.6, 1], opacity: [0, 1] }, { delay: stagger(0.1, { startDelay: 0.4 + introDelay }), duration: 0.8, ease: EASE });
-  animate(".recent li", { opacity: [0, 1], x: [12, 0] }, { delay: stagger(0.08, { startDelay: 0.6 + introDelay }), duration: 0.6, ease: EASE });
-  animate(".hero .shape-ink", { y: [0, -8, 0] }, { duration: 6, repeat: Infinity, ease: "easeInOut" });
-  animate(".hero .shape-accent", { y: [0, 8, 0] }, { duration: 7, repeat: Infinity, ease: "easeInOut" });
-
-  scroll(animate("#progress", { scaleX: [0, 1] }, { ease: "linear" }));
-  // Timeline tự vẽ (dùng callback vì #tFill được tạo lại khi đổi ngôn ngữ)
-  scroll((p) => { const f = $("#tFill"); if (f && animating()) f.style.transform = `scaleY(${p})`; },
-    { target: $("#timelineItems"), offset: ["start 75%", "end 60%"] });
-
-  const onView = (sel, fn, amount) => inView(sel, (el) => { if (animating()) fn(el); }, { amount });
-
-  onView(".reveal", (el) => animate(el, { opacity: [0, 1], y: [20, 0] }, { duration: 0.7, ease: EASE }), 0.25);
-
-  onView("#statsGrid", (grid) => {
-    animate($$(".stat", grid), { opacity: [0, 1], y: [20, 0] }, { delay: stagger(0.07), duration: 0.6, ease: EASE });
-    $$("[data-count]", grid).forEach((el, i) => {
-      animate(0, Number(el.dataset.count), { duration: 1.4, delay: 0.1 + i * 0.07, ease: EASE, onUpdate: (v) => (el.textContent = Math.round(v)) });
-    });
-  }, 0.4);
-
-  onView("#timelineItems", (list) =>
-    animate($$(".t-item", list), { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.06), duration: 0.6, ease: EASE }), 0.1);
-
-  onView("#certGrid", (grid) =>
-    animate($$(".cert", grid), { opacity: [0, 1], y: [20, 0] }, { delay: stagger(0.06), duration: 0.6, ease: EASE }), 0.15);
-
-  onView("#skillList", (list) => {
-    animate($$(".skill", list), { opacity: [0, 1], y: [12, 0] }, { delay: stagger(0.06), duration: 0.6, ease: EASE });
-    $$(".skill-bar i", list).forEach((bar, i) =>
-      animate(bar, { scaleX: [0, bar.dataset.level / 100] }, { duration: 1.2, delay: 0.2 + i * 0.06, ease: EASE }));
-  }, 0.35);
-}
+const animating = () => root.classList.contains("js");
 
 /* ============================================================
    LỌC chứng chỉ — event delegation, vẫn chạy sau khi render lại
@@ -392,7 +318,7 @@ $("#filters").addEventListener("click", async (e) => {
   const show = (c) => activeCat === ALL || c.dataset.cat === activeCat;
   if (!reduced) await animate(cards.filter((c) => !c.hidden), { opacity: 0, y: 8 }, { duration: 0.18 });
   cards.forEach((c) => (c.hidden = !show(c)));
-  if (!reduced && motion) animate(cards.filter(show), { opacity: [0, 1], y: [12, 0] }, { delay: stagger(0.05), duration: 0.45, ease: EASE });
+  if (!reduced && motion) animate(cards.filter(show), { opacity: [0, 1], y: [12, 0] }, { delay: motion.stagger(0.05), duration: 0.45, ease: EASE });
   busy = false;
 });
 
@@ -424,3 +350,4 @@ $("#certGrid").addEventListener("click", (e) => {
 $("#lbClose").addEventListener("click", closeLightbox);
 lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
 lb.addEventListener("cancel", (e) => { e.preventDefault(); closeLightbox(); });
+

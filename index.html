@@ -20,9 +20,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M16 7l2.6 5.4 5.9.8-4.3 4.1 1 5.8L16 20.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%23e5172b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&apos;all&apos;" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <!-- Đặt theme trước khi vẽ trang để không bị chớp trắng -->
   <script>
@@ -30,7 +28,6 @@
       var t = localStorage.getItem("theme");
       if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("rendering"); // ẩn main tới khi JS đổ nội dung xong (chống nhảy bố cục)
       // Màn che mở trang: chỉ lần đầu mỗi phiên, bỏ qua nếu người dùng giảm chuyển động
       if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
         document.documentElement.classList.add("has-curtain");
@@ -166,6 +163,7 @@
   </dialog>
 
   <script src="js/data.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/motion.js"></script>
 </body>
 </html>
