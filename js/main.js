@@ -206,8 +206,34 @@ function setTheme(theme, save) {
   if (save) localStorage.setItem("theme", theme);
   syncThemeButton();
 }
-$("#themeBtn").addEventListener("click", () => {
-  setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+/* View Transitions API (Chrome, Edge, Safari 18+) — trình duyệt cũ tự dùng cách dự phòng */
+const canVT = !reduced && typeof document.startViewTransition === "function";
+function withTransition(kind, update) {
+  if (!canVT) { update(); return null; }
+  root.classList.add("vt-" + kind);
+  const vt = document.startViewTransition(update);
+  vt.finished.finally(() => root.classList.remove("vt-" + kind));
+  return vt;
+}
+
+$("#themeBtn").addEventListener("click", (e) => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const vt = withTransition("theme", () => {
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    syncThemeButton();
+  });
+  if (!vt) { setTheme(next, true); }
+  else {
+    // Màu mới lan ra theo hình tròn từ vị trí nút bấm
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(.65, 0, .35, 1)", pseudoElement: "::view-transition-new(root)" }
+    ));
+  }
   if (!reduced) animate("#themeBtn svg", { rotate: [-90, 0], scale: [0.6, 1] }, { duration: 0.4, ease: EASE });
 });
 // Chưa tự chọn thì đi theo cài đặt của máy
@@ -223,12 +249,18 @@ render();
 
 $$(".lang button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.lang === lang) return;
-  lang = b.dataset.lang;
-  localStorage.setItem("lang", lang);
-  document.documentElement.classList.remove("js"); // hiện hết, không chạy lại hiệu ứng vào
-  render();
-  showFinalState();
-  if (!reduced) animate("main", { opacity: [0.5, 1] }, { duration: 0.3 });
+  const apply = () => {
+    lang = b.dataset.lang;
+    localStorage.setItem("lang", lang);
+    document.documentElement.classList.remove("js"); // hiện hết, không chạy lại hiệu ứng vào
+    render();
+    showFinalState();
+  };
+  // Chữ cũ mờ dần sang chữ mới; trình duyệt cũ: fade nhẹ phần nội dung
+  if (!withTransition("lang", apply)) {
+    apply();
+    if (!reduced) animate("main", { opacity: [0.5, 1] }, { duration: 0.3 });
+  }
 }));
 
 /* ============================================================
@@ -264,12 +296,48 @@ links.forEach((l) => { const s = $(l.getAttribute("href")); if (s) spy.observe(s
    ============================================================ */
 const animating = () => document.documentElement.classList.contains("js");
 
+/* Màn che khi mở trang (1 lần mỗi phiên) */
+const curtain = $("#curtain");
+let introDelay = 0;
+if (curtain && root.classList.contains("has-curtain")) {
+  sessionStorage.setItem("introSeen", "1");
+  introDelay = 0.75;
+  animate("#curtain .curtain-mark", { scale: [0.6, 1], opacity: [0, 1] }, { duration: 0.4, ease: EASE });
+  animate(curtain, { y: ["0%", "-100%"] }, { duration: 0.7, delay: 0.4, ease: [0.76, 0, 0.24, 1] })
+    .then(() => { curtain.remove(); root.classList.remove("has-curtain"); });
+} else if (curtain) {
+  curtain.remove();
+}
+
+/* Cuộn mượt khi bấm link trong trang (#...) */
+let scrollAnim = null;
+const stopScroll = () => { scrollAnim?.stop(); scrollAnim = null; };
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, stopScroll, { passive: true }));
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href^=\"#\"]");
+  if (!a || reduced) return;
+  const id = a.getAttribute("href");
+  const target = id === "#top" ? document.body : $(id);
+  if (!target) return;
+  e.preventDefault();
+  const navH = nav.offsetHeight;
+  const to = id === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - navH - 12);
+  const dist = Math.abs(to - scrollY);
+  stopScroll();
+  scrollAnim = animate(scrollY, to, {
+    duration: Math.min(1.1, 0.45 + dist / 4000),
+    ease: [0.65, 0, 0.35, 1],
+    onUpdate: (v) => scrollTo(0, v),
+  });
+  history.replaceState(null, "", id);
+});
+
 if (reduced) {
   showFinalState();
 } else {
-  animate(".hero-in", { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.08, { startDelay: 0.05 }), duration: 0.7, ease: EASE });
-  animate(".shape", { scale: [0.6, 1], opacity: [0, 1] }, { delay: stagger(0.1, { startDelay: 0.4 }), duration: 0.8, ease: EASE });
-  animate(".recent li", { opacity: [0, 1], x: [12, 0] }, { delay: stagger(0.08, { startDelay: 0.6 }), duration: 0.6, ease: EASE });
+  animate(".hero-in", { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.08, { startDelay: 0.05 + introDelay }), duration: 0.7, ease: EASE });
+  animate(".shape", { scale: [0.6, 1], opacity: [0, 1] }, { delay: stagger(0.1, { startDelay: 0.4 + introDelay }), duration: 0.8, ease: EASE });
+  animate(".recent li", { opacity: [0, 1], x: [12, 0] }, { delay: stagger(0.08, { startDelay: 0.6 + introDelay }), duration: 0.6, ease: EASE });
   animate(".hero .shape-ink", { y: [0, -8, 0] }, { duration: 6, repeat: Infinity, ease: "easeInOut" });
   animate(".hero .shape-accent", { y: [0, 8, 0] }, { duration: 7, repeat: Infinity, ease: "easeInOut" });
 

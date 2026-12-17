@@ -57,6 +57,14 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Tách biến màu theo vai trò (`--bg`, `--surface`, `--on-ink`...) → dark mode chỉ đổi giá trị biến
 - ✅ Kiểm thử desktop + mobile: tự nhận chế độ máy, bấm đổi, tải lại vẫn nhớ
 
+## Giai đoạn 10 — Chuyển cảnh mượt ✅
+- ✅ Bấm menu: cuộn mượt có gia tốc (Motion), dừng đúng dưới thanh menu, tự dừng nếu người dùng lăn chuột
+- ✅ Mở trang: màn che logo ★ trượt lên (~0.9s), chỉ lần đầu mỗi phiên; tự ẩn sau 3s nếu JS lỗi
+- ✅ Đổi sáng/tối: màu mới lan theo hình tròn từ nút bấm (View Transitions API)
+- ✅ Đổi VI/EN: chữ cũ mờ dần sang chữ mới
+- ✅ Trình duyệt cũ / bật "giảm chuyển động": tự dùng cách đơn giản, không lỗi
+- ✅ Kiểm thử: vị trí cuộn giữ nguyên khi đổi theme / ngôn ngữ
+
 ## Tiếp theo ⬜
 - ⬜ **Bạn gửi nội dung thật** (thành tích, ảnh avatar, ảnh chứng chỉ) → mình điền vào `js/data.js`
 - ⬜ Tạo lại `og.png` sau khi đổi tên / câu giới thiệu

@@ -28,10 +28,14 @@
       var t = localStorage.getItem("theme");
       if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
+      // Màn che mở trang: chỉ lần đầu mỗi phiên, bỏ qua nếu người dùng giảm chuyển động
+      if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("has-curtain");
     })();
   </script>
 </head>
 <body>
+  <div class="curtain" id="curtain" aria-hidden="true"><span class="curtain-mark">★</span></div>
   <div class="progress" id="progress"></div>
 
   <!-- NAV -->
