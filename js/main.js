@@ -13,8 +13,8 @@ const SOFT = { type: "spring", stiffness: 300, damping: 28 };
 if (!reduced) document.documentElement.classList.add("js");
 
 /* ---------- Bảng màu nhất quán: mỗi nhóm/category luôn nhận cùng một màu ---------- */
-const PALETTE = ["blue", "red", "yellow"];
-const CSSVAR = { blue: "var(--blue)", red: "var(--red)", yellow: "var(--yellow)" };
+const PALETTE = ["ink", "accent", "soft"];
+const CSSVAR = { ink: "var(--ink)", accent: "var(--accent)", soft: "#a1a1aa" };
 const colorMap = new Map();
 const colorOf = (key) => {
   if (!colorMap.has(key)) colorMap.set(key, PALETTE[colorMap.size % PALETTE.length]);
@@ -137,8 +137,8 @@ if (reduced) {
   animate(".shape", { scale: [0.6, 1], opacity: [0, 1] }, { delay: stagger(0.1, { startDelay: 0.4 }), duration: 0.8, ease: EASE });
   animate(".recent li", { opacity: [0, 1], x: [12, 0] }, { delay: stagger(0.08, { startDelay: 0.6 }), duration: 0.6, ease: EASE });
   // Hình trang trí trôi rất nhẹ
-  animate(".hero .shape-blue", { y: [0, -8, 0] }, { duration: 6, repeat: Infinity, ease: "easeInOut" });
-  animate(".hero .shape-red", { y: [0, 8, 0] }, { duration: 7, repeat: Infinity, ease: "easeInOut" });
+  animate(".hero .shape-ink", { y: [0, -8, 0] }, { duration: 6, repeat: Infinity, ease: "easeInOut" });
+  animate(".hero .shape-accent", { y: [0, 8, 0] }, { duration: 7, repeat: Infinity, ease: "easeInOut" });
 
   // Scroll
   scroll(animate("#progress", { scaleX: [0, 1] }, { ease: "linear" }));

@@ -36,6 +36,10 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Menu tự sáng mục đang xem khi cuộn
 - ✅ Kiểm tra 1440 / 820 / 390px: không lỗi JS, không tràn ngang, menu + bộ lọc hoạt động
 
+## Giai đoạn 7 — Đổi tông màu: trắng · đen · đỏ ✅
+- ✅ Đen = màu chính (nút, khối nổi bật), đỏ = điểm nhấn + màu hover, hồng nhạt & xám = phụ
+- ✅ Đổi tên biến màu theo vai trò (ink / accent / soft) để sau này đổi màu chỉ cần sửa 1 chỗ
+
 ## Tiếp theo ⬜
 - ⬜ **Bạn gửi nội dung thật** → thay dữ liệu mẫu trong `js/data.js`
 - ⬜ Thêm ảnh: avatar, ảnh giấy chứng nhận / huy chương (kèm lightbox)
