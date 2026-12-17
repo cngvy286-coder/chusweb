@@ -65,6 +65,13 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Trình duyệt cũ / bật "giảm chuyển động": tự dùng cách đơn giản, không lỗi
 - ✅ Kiểm thử: vị trí cuộn giữ nguyên khi đổi theme / ngôn ngữ
 
+## Giai đoạn 11 — Tối ưu chất lượng (Lighthouse) ✅
+- ✅ Nội dung hiện ngay, Motion tải sau → hết nhảy bố cục khi tải trang (CLS)
+- ✅ Font không còn chặn hiển thị trang
+- ✅ Chữ đỏ trên nền hồng đậm hơn cho dễ đọc (đạt chuẩn tương phản)
+- ✅ Sửa thứ tự tiêu đề (h1 → h2 → h3) cho trình đọc màn hình
+- ✅ Motion bị chặn / mạng lỗi: trang vẫn hiện đầy đủ, chỉ tắt hiệu ứng
+
 ## Tiếp theo ⬜
 - ⬜ **Bạn gửi nội dung thật** (thành tích, ảnh avatar, ảnh chứng chỉ) → mình điền vào `js/data.js`
 - ⬜ Tạo lại `og.png` sau khi đổi tên / câu giới thiệu

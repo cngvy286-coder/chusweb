@@ -1,4 +1,7 @@
-import { animate, scroll, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@12/+esm";
+// Motion tải SAU khi nội dung đã hiện (không chặn trang, không làm bố cục nhảy).
+// Trước khi tải xong, animate() chỉ bỏ qua.
+let motion = null;
+const animate = (...a) => motion?.animate(...a);
 
 const P = window.PROFILE;
 const $ = (s, r = document) => r.querySelector(s);
@@ -114,7 +117,7 @@ function render() {
   $("#featured").innerHTML = `
     <div>
       <span class="badge">★ ${esc(tr(F.badge))}</span>
-      <h3>${esc(tr(F.title))}</h3>
+      <h2 class="featured-title">${esc(tr(F.title))}</h2>
       <p>${esc(tr(F.desc))}</p>
       <ul class="points">${(F.points || []).map((p) => `<li>${esc(tr(p))}</li>`).join("")}</ul>
     </div>
@@ -247,6 +250,10 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 if (!reduced) document.documentElement.classList.add("js");
 render();
 
+motion = await import("https://cdn.jsdelivr.net/npm/motion@12/+esm").catch(() => null);
+if (!motion) { document.documentElement.classList.remove("js"); document.getElementById("curtain")?.remove(); document.documentElement.classList.remove("has-curtain"); }
+const { scroll, inView, stagger } = motion || {};
+
 $$(".lang button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.lang === lang) return;
   const apply = () => {
@@ -315,7 +322,7 @@ const stopScroll = () => { scrollAnim?.stop(); scrollAnim = null; };
 ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, stopScroll, { passive: true }));
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href^=\"#\"]");
-  if (!a || reduced) return;
+  if (!a || reduced || !motion) return;
   const id = a.getAttribute("href");
   const target = id === "#top" ? document.body : $(id);
   if (!target) return;
@@ -332,7 +339,7 @@ document.addEventListener("click", (e) => {
   history.replaceState(null, "", id);
 });
 
-if (reduced) {
+if (reduced || !motion) {
   showFinalState();
 } else {
   animate(".hero-in", { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.08, { startDelay: 0.05 + introDelay }), duration: 0.7, ease: EASE });
@@ -384,7 +391,7 @@ $("#filters").addEventListener("click", async (e) => {
   const show = (c) => activeCat === ALL || c.dataset.cat === activeCat;
   if (!reduced) await animate(cards.filter((c) => !c.hidden), { opacity: 0, y: 8 }, { duration: 0.18 });
   cards.forEach((c) => (c.hidden = !show(c)));
-  if (!reduced) animate(cards.filter(show), { opacity: [0, 1], y: [12, 0] }, { delay: stagger(0.05), duration: 0.45, ease: EASE });
+  if (!reduced && motion) animate(cards.filter(show), { opacity: [0, 1], y: [12, 0] }, { delay: stagger(0.05), duration: 0.45, ease: EASE });
   busy = false;
 });
 
