@@ -5,102 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thành tích — Portfolio</title>
   <meta name="description" content="Website cá nhân giới thiệu thành tích, giải thưởng và chứng chỉ." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M16 7l2.6 5.4 5.9.8-4.3 4.1 1 5.8L16 20.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='%23facc15'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="progress" id="progress"></div>
-  <div class="grain" aria-hidden="true"></div>
 
+  <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#top" class="logo" id="logo"></a>
-    <nav>
-      <a href="#stats">Con số</a>
-      <a href="#timeline">Hành trình</a>
-      <a href="#certs">Chứng chỉ</a>
-      <a href="#skills">Kỹ năng</a>
-      <a href="#contact" class="nav-cta">Liên hệ</a>
-    </nav>
+    <div class="container nav-inner">
+      <a href="#top" class="logo" id="logo"></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="#stats">Con số</a>
+        <a href="#timeline">Hành trình</a>
+        <a href="#certs">Chứng chỉ</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Liên hệ</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-meta hero-fade">
-        <span>Portfolio thành tích</span>
-        <span id="issue"></span>
-        <span id="heroLoc"></span>
-      </div>
-      <h1 class="hero-name" id="heroName" aria-label=""></h1>
-      <div class="hero-bottom">
-        <p class="eyebrow hero-fade" id="role"></p>
-        <p class="hero-tagline hero-fade" id="tagline"></p>
-        <div class="hero-actions hero-fade">
-          <a href="#timeline" class="btn btn-gold magnetic">Xem thành tích <span class="arrow">→</span></a>
-          <a href="#contact" class="btn btn-ghost magnetic">Kết nối</a>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill hero-in"><i class="dot dot-red"></i><span id="role"></span></span>
+          <h1 class="hero-in">Xin chào, mình là <span class="hl" id="heroName"></span></h1>
+          <p class="lead hero-in" id="tagline"></p>
+          <div class="hero-actions hero-in">
+            <a href="#timeline" class="btn btn-primary">Xem thành tích <span class="arrow">→</span></a>
+            <a href="#contact" class="btn btn-outline">Liên hệ với mình</a>
+          </div>
+          <ul class="chips hero-in" id="keywords"></ul>
         </div>
-      </div>
 
-      <div class="medal" id="medal" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs>
-            <path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-          </defs>
-          <text><textPath href="#circlePath" id="medalText">THÀNH TÍCH · ĐAM MÊ · KIÊN TRÌ · BỨT PHÁ · </textPath></text>
-        </svg>
-        <span class="medal-core">★</span>
+        <aside class="hero-visual hero-in" aria-label="Tóm tắt">
+          <span class="shape shape-blue"></span>
+          <span class="shape shape-red"></span>
+          <span class="shape shape-yellow"></span>
+          <div class="profile-card">
+            <div class="profile-head">
+              <div class="avatar" id="avatar"></div>
+              <div>
+                <strong id="cardName"></strong>
+                <span class="muted" id="cardLoc"></span>
+              </div>
+            </div>
+            <p class="card-label">Thành tích gần đây</p>
+            <ul class="recent" id="recent"></ul>
+          </div>
+        </aside>
       </div>
-
     </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
     <!-- STATS -->
     <section id="stats" class="section">
-      <h2 class="section-title reveal"><span>01</span> Những con số</h2>
-      <div class="stats" id="statsGrid"></div>
+      <div class="container">
+        <div class="stats" id="statsGrid"></div>
+      </div>
     </section>
 
     <!-- FEATURED -->
     <section class="section">
-      <article class="featured reveal" id="featured"></article>
+      <div class="container">
+        <article class="featured reveal" id="featured"></article>
+      </div>
     </section>
 
     <!-- TIMELINE -->
     <section id="timeline" class="section">
-      <h2 class="section-title reveal"><span>02</span> Hành trình</h2>
-      <div class="timeline" id="timelineWrap">
-        <div class="timeline-line"><div class="timeline-fill" id="timelineFill"></div></div>
-        <div id="timelineItems"></div>
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-label label-blue">Hành trình</span>
+          <h2>Các cột mốc đáng nhớ</h2>
+          <p class="muted">Những giải thưởng, học bổng và dự án theo từng năm.</p>
+        </div>
+        <ol class="timeline" id="timelineItems"></ol>
       </div>
     </section>
 
     <!-- CERTIFICATES -->
-    <section id="certs" class="section">
-      <h2 class="section-title reveal"><span>03</span> Chứng chỉ</h2>
-      <div class="filters reveal" id="filters"></div>
-      <div class="certs" id="certGrid"></div>
+    <section id="certs" class="section section-tint">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-label label-red">Chứng chỉ</span>
+          <h2>Chứng chỉ &amp; chứng nhận</h2>
+          <p class="muted">Lọc theo lĩnh vực để xem nhanh.</p>
+        </div>
+        <div class="filters reveal" id="filters" role="group" aria-label="Lọc chứng chỉ"></div>
+        <div class="certs" id="certGrid"></div>
+      </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills" class="section">
-      <h2 class="section-title reveal"><span>04</span> Kỹ năng</h2>
-      <div class="skills" id="skillList"></div>
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-label label-yellow">Kỹ năng</span>
+          <h2>Những gì mình làm tốt</h2>
+        </div>
+        <div class="skills" id="skillList"></div>
+      </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <p class="eyebrow reveal">Hành trình vẫn tiếp tục</p>
-      <h2 class="contact-title reveal">Cùng tạo nên<br /><em>thành tích tiếp theo?</em></h2>
-      <a class="btn btn-gold btn-big magnetic reveal" id="mailBtn" href="#">Gửi email cho mình</a>
-      <div class="socials reveal" id="socials"></div>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact reveal">
+          <span class="shape shape-yellow small"></span>
+          <span class="shape shape-red small"></span>
+          <h2>Cùng tạo nên thành tích tiếp theo?</h2>
+          <p>Mình luôn sẵn sàng cho dự án, cuộc thi hoặc cơ hội hợp tác mới.</p>
+          <div class="contact-actions">
+            <a class="btn btn-yellow" id="mailBtn" href="#">Gửi email cho mình</a>
+            <div class="socials" id="socials"></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer" id="footer"></footer>
+  <footer class="footer">
+    <div class="container footer-inner" id="footer"></div>
+  </footer>
 
   <script src="js/data.js"></script>
   <script type="module" src="js/main.js"></script>
