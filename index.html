@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thành tích — Portfolio</title>
+  <meta name="description" content="Website cá nhân giới thiệu thành tích, giải thưởng và chứng chỉ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" id="logo"></a>
+    <nav>
+      <a href="#stats">Con số</a>
+      <a href="#timeline">Hành trình</a>
+      <a href="#certs">Chứng chỉ</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#contact" class="nav-cta">Liên hệ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-meta hero-fade">
+        <span>Portfolio thành tích</span>
+        <span id="issue"></span>
+        <span id="heroLoc"></span>
+      </div>
+      <h1 class="hero-name" id="heroName" aria-label=""></h1>
+      <div class="hero-bottom">
+        <p class="eyebrow hero-fade" id="role"></p>
+        <p class="hero-tagline hero-fade" id="tagline"></p>
+        <div class="hero-actions hero-fade">
+          <a href="#timeline" class="btn btn-gold magnetic">Xem thành tích <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-ghost magnetic">Kết nối</a>
+        </div>
+      </div>
+
+      <div class="medal" id="medal" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <text><textPath href="#circlePath" id="medalText">THÀNH TÍCH · ĐAM MÊ · KIÊN TRÌ · BỨT PHÁ · </textPath></text>
+        </svg>
+        <span class="medal-core">★</span>
+      </div>
+
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- STATS -->
+    <section id="stats" class="section">
+      <h2 class="section-title reveal"><span>01</span> Những con số</h2>
+      <div class="stats" id="statsGrid"></div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section">
+      <article class="featured reveal" id="featured"></article>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="section">
+      <h2 class="section-title reveal"><span>02</span> Hành trình</h2>
+      <div class="timeline" id="timelineWrap">
+        <div class="timeline-line"><div class="timeline-fill" id="timelineFill"></div></div>
+        <div id="timelineItems"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certs" class="section">
+      <h2 class="section-title reveal"><span>03</span> Chứng chỉ</h2>
+      <div class="filters reveal" id="filters"></div>
+      <div class="certs" id="certGrid"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title reveal"><span>04</span> Kỹ năng</h2>
+      <div class="skills" id="skillList"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow reveal">Hành trình vẫn tiếp tục</p>
+      <h2 class="contact-title reveal">Cùng tạo nên<br /><em>thành tích tiếp theo?</em></h2>
+      <a class="btn btn-gold btn-big magnetic reveal" id="mailBtn" href="#">Gửi email cho mình</a>
+      <div class="socials reveal" id="socials"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
