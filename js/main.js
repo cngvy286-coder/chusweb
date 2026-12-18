@@ -22,7 +22,7 @@ const UI = {
   "ft.year": "Năm",
   "tl.label": "Hành trình", "tl.title": "Các cột mốc đáng nhớ", "tl.desc": "Những giải thưởng, học bổng và dự án theo từng năm.",
   "ct.label": "Chứng chỉ", "ct.title": "Chứng chỉ & chứng nhận", "ct.desc": "Lọc theo lĩnh vực, bấm vào ảnh để xem chi tiết.",
-  "ct.all": "Tất cả", "ct.view": "Xem ảnh", "ct.filter": "Lọc chứng chỉ",
+  "ct.all": "Tất cả", "ct.view": "Xem ảnh", "ct.verify": "Xác minh", "ct.pdf": "PDF gốc", "ct.filter": "Lọc chứng chỉ",
   "sk.label": "Kỹ năng", "sk.title": "Những gì mình làm tốt",
   "lb.close": "Đóng", "footer": "Mọi thành tích đều bắt đầu từ một lần thử.",
   "doc.title": "Thành tích", "theme.dark": "Bật chế độ tối", "theme.light": "Bật chế độ sáng",
@@ -48,6 +48,10 @@ const ICONS = {
 const STAR = svg('<path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6-4.4-4.2 6-.9z"/>');
 const ICON_IMG = svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>');
 const iconOf = (k) => ICONS[key(k)] || STAR;
+
+/* Link "Xác minh" / "PDF gốc" của một chứng chỉ (mở tab mới) */
+const certLinks = (c) => [c.verify && [c.verify, t("ct.verify")], c.file && [c.file, t("ct.pdf")]].filter(Boolean)
+  .map(([href, label]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("");
 
 /* Màu nhất quán: mỗi nhóm luôn cùng một màu */
 const PALETTE = ["ink", "accent", "soft"];
@@ -152,6 +156,7 @@ function render() {
       <div class="cert-top"><span class="cert-icon c-${col}">${iconOf(c.category)}</span><span class="cert-year">${esc(c.year)}</span></div>
       <h3>${esc(tr(c.title))}</h3>
       <div class="cert-foot"><span>${esc(tr(c.issuer))}</span><span class="tag c-${col}">${esc(tr(c.category))}</span></div>
+      ${certLinks(c) ? `<div class="cert-links">${certLinks(c)}</div>` : ""}
     </article>`;
   }).join("");
 
@@ -319,7 +324,7 @@ const lb = $("#lightbox");
 const openLightbox = (c) => {
   $("#lbImg").src = c.image;
   $("#lbImg").alt = tr(c.title);
-  $("#lbCap").innerHTML = `<b>${esc(tr(c.title))}</b><span>${esc(tr(c.issuer))} · ${esc(c.year)}</span>`;
+  $("#lbCap").innerHTML = `<b>${esc(tr(c.title))}</b><span>${esc(tr(c.issuer))} · ${esc(c.year)}</span>${certLinks(c) ? `<span class="lb-links">${certLinks(c)}</span>` : ""}`;
   lb.showModal();
   document.body.style.overflow = "hidden";
   if (!reduced) {

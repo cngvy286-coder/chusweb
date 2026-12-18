@@ -82,6 +82,13 @@ Link: https://cngvy286-coder.github.io/chusweb/
 - ✅ Mục chưa có dữ liệu tự ẩn (cả link trên menu), có dữ liệu thì tự hiện lại
 - ✅ Tạo lại `og.png` và tiêu đề trang theo tên thật
 
+## Giai đoạn 14 — Chứng chỉ thật ✅
+- ✅ Top 100 MoMo Tech Contest 2026 · Student Track (đội Kỹ Sư Trẻ)
+- ✅ Claude Code in Action — Claude Academy (có link xác minh)
+- ✅ PDF gốc chuyển sang ảnh JPG để xem trên web, vẫn giữ PDF để tải
+- ✅ Thêm link "Xác minh" / "PDF gốc" trên thẻ và trong khung xem ảnh
+- ✅ Thêm 2 mốc vào Hành trình; xoá 2 ảnh mẫu
+
 ## Tiếp theo ⬜
-- ⬜ **Bạn gửi chứng chỉ** (ảnh + tên, nơi cấp, năm) → điền vào `js/data.js`, xoá 2 ảnh mẫu trong `images/certs/`
-- ⬜ **Bạn gửi thành tích, kỹ năng, ảnh đại diện** (nếu có)
+- ⬜ Thêm chứng chỉ / thành tích mới khi có (bỏ file vào `images/certs/` rồi báo mình)
+- ⬜ Ảnh đại diện, kỹ năng (nếu muốn)
